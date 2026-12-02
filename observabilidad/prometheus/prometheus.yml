@@ -1,0 +1,38 @@
+# Configuracion de Prometheus para el Lab 15.
+# Copiar a la carpeta de Prometheus (ej. C:\Prometheus\prometheus.yml) y ejecutar:
+#   prometheus.exe --config.file=prometheus.yml
+global:
+  scrape_interval: 5s       # cada cuanto se leen las metricas
+  evaluation_interval: 5s
+
+scrape_configs:
+  # El propio Prometheus
+  - job_name: "prometheus"
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  # Microservicios Spring Boot: Actuator publica las metricas en /actuator/prometheus
+  - job_name: "categoria-service"
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ["localhost:8082"]
+
+  - job_name: "producto-service"
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ["localhost:8083"]
+
+  - job_name: "cliente-service"
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ["localhost:8084"]
+
+  - job_name: "pedido-service"
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ["localhost:8085"]
+
+  - job_name: "gateway-service"
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ["localhost:8080"]

@@ -1,0 +1,16 @@
+# ===== Config Server =====
+server:
+  port: 8888
+
+spring:
+  application:
+    name: config-server
+  cloud:
+    config:
+      server:
+        git:
+          # Repositorio con los archivos {servicio}.yml, {servicio}-dev.yml, {servicio}-prod.yml
+          uri: https://github.com/joseorellana-cpu/config-repo
+          default-label: main
+          # Clona el repositorio al iniciar para detectar errores de conexion de inmediato
+          clone-on-start: true

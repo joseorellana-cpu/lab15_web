@@ -1,0 +1,32 @@
+# Compilados de Maven
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# IDEs
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.classpath
+.project
+.settings/
+.factorypath
+.sts4-cache/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Guia del laboratorio (no se sube)
+*.docx
+guia.txt
+
+# Evidencias generadas para el informe
+evidencias/
+
+# Credenciales locales de Grafana (no se suben)
+grafana-credenciales.txt

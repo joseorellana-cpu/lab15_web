@@ -1,0 +1,23 @@
+# Pruebas automaticas: sin Config Server, sin Eureka y con H2 en memoria
+spring:
+  application:
+    name: categoria-service
+  cloud:
+    config:
+      enabled: false
+      import-check:
+        enabled: false
+  datasource:
+    url: jdbc:h2:mem:categoria-service_test;DB_CLOSE_DELAY=-1;MODE=MySQL
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+eureka:
+  client:
+    enabled: false
+mensaje:
+  texto: prueba
+simulacion:
+  demora-ms: 0

@@ -1,0 +1,27 @@
+# La configuracion (puerto, base de datos, Eureka, Resilience4j...) se obtiene
+# del Config Server, que la lee de https://github.com/joseorellana-cpu/config-repo
+spring:
+  application:
+    name: cliente-service
+  profiles:
+    active: dev
+  config:
+    import: optional:configserver:http://localhost:8888
+
+# Observabilidad (Lab 15): Actuator + Prometheus.
+# Respaldo local: el config-repo define lo mismo y tiene prioridad.
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always
+  prometheus:
+    metrics:
+      export:
+        enabled: true
+  metrics:
+    tags:
+      application: ${spring.application.name}

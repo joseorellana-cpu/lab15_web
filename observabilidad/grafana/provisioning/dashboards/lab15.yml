@@ -1,0 +1,9 @@
+# Carga automatica del dashboard del Lab 15.
+# Copiar a <Grafana>\conf\provisioning\dashboards\ y ajustar "path" a la carpeta del JSON.
+apiVersion: 1
+providers:
+  - name: lab15
+    folder: Lab 15
+    type: file
+    options:
+      path: C:\Grafana\dashboards
